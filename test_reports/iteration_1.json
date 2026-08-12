@@ -1,0 +1,35 @@
+{
+  "summary": "Tested NextCrypto.ai backend proxy endpoints (17 pytest cases across global/trending/search/markets/coin-detail/chart/tickers) and frontend flows (Home, Markets, Trending, Coins, Search, Coin Detail, pagination, sorting, chart ranges). 16/17 backend tests pass. Frontend renders all key data-testids and navigation flows work end-to-end. One bug found: /api/coin/{id}/chart?days=max fails because CoinGecko's Demo/Public API limits historical data to 365 days (upstream 401 error_code 10012). Backend swallows this into a misleading 429 response and the frontend MAX chart button silently renders an empty chart with no error state.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/coin/{id}/chart?days=max", "issue": "CoinGecko Demo tier returns 401 (error 10012: request exceeds allowed 365-day range). Backend's cg_request treats non-200/404/429 responses as generic errors, retries, then returns 429 'CoinGecko rate limit reached' — misleading. Recommend either (a) mapping days=max to 365 for Demo tier, or (b) surfacing a 400 with a clear message like 'Historical range >365d requires a paid CoinGecko plan'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PriceChart (CoinDetail /coin/:id)", "issue": "Clicking MAX range button leaves the chart area completely blank with no error/retry state shown (backend returns 429 due to Demo tier 365-day limit). User has no indication anything failed.", "selector": "[data-testid='chart-range-MAX']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Coin Detail chart MAX range", "issue": "No error-state / retry-button rendered when the chart API fails; empty chart is silent failure.", "affected_selectors": ["[data-testid='error-state']", "[data-testid='retry-button']"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Handle CoinGecko Demo-tier 401 (error_code 10012) explicitly in backend cg_request — either downgrade days=max to 365 or return a descriptive 400/501 so the frontend can render an error state.",
+    "Ensure PriceChart displays the shared error-state / retry-button data-testid components when the chart API fails, instead of silently rendering an empty chart."
+  ],
+  "critical_code_review_comments": [
+    "server.py cg_request treats every non-200/404/429 upstream response as a transient error and eventually converts to 429. Upstream 401/400 should be surfaced with their real semantics (or mapped to 4xx) so clients can render error states rather than seeing a bogus rate-limit message.",
+    "PriceChart component appears to lack an error boundary/state for failed chart fetches (no error-state testid rendered on failure). Consider a shared error/retry component reused across pages."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "94% (16/17)", "frontend": "95%"},
+  "seed_data_creation": "None (read-only app, no persistence).",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "test_credentials": "N/A (no auth)",
+  "context_for_next_testing_agent": "Backend test suite at /app/backend/tests/backend_test.py covers all documented endpoints. Rerun with `pytest backend/tests/backend_test.py`. Note CoinGecko free tier is throttled — occasional 429 under rapid rerun is expected; the days=max failure is deterministic (upstream API restriction), not a flake. Frontend testids verified: coin-search-input, search-result-<id>, coin-row-<id>, coins-order-select, sort-<field>, pagination-next/prev, chart-range-24H/7D/30D/90D/1Y/MAX. Markets page uses labels 'BIGGEST GAINERS' / 'BIGGEST LOSERS' under 'Market Movers (Top 100)'.",
+  "rca_of_the_issue": "CoinGecko public/demo API restricts market_chart history to the past 365 days and returns HTTP 401 with error_code 10012 for larger windows. server.py cg_request only special-cases 200/404/429; all other statuses trigger retry+backoff and, when exhausted, return 429 with a rate-limit message. Combined with the frontend's missing error handling in PriceChart, the MAX button silently produces an empty chart."
+}

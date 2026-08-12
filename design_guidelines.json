@@ -1,0 +1,115 @@
+{
+  "theme": "dark",
+  "typography": {
+    "headings": {
+      "font_family": "Unbounded, sans-serif",
+      "strategy": "Wide Display Sans to give it a Crypto/Web3 terminal aesthetic. Do not use Inter or generic fonts for headings.",
+      "sizes": {
+        "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
+        "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight",
+        "h3": "text-xl sm:text-2xl",
+        "h4": "text-lg sm:text-xl"
+      }
+    },
+    "body": {
+      "font_family": "IBM Plex Sans, sans-serif",
+      "strategy": "Sterile Mono-like sans for legibility and data density."
+    },
+    "data_numbers": {
+      "font_family": "JetBrains Mono, monospace",
+      "strategy": "MANDATORY for all tabular data, prices, percentages, and tickers. Ensures numbers align perfectly in columns."
+    }
+  },
+  "colors": {
+    "archetype": "THE PERFORMANCE PRO / TRADING TERMINAL",
+    "backgrounds": {
+      "base": "#0A0A0A",
+      "surface": "#121212",
+      "surface_hover": "#1A1A1A",
+      "border": "#27272A"
+    },
+    "accents": {
+      "primary": "#F7931A", 
+      "primary_glow": "rgba(247, 147, 26, 0.2)",
+      "gain": "#00C853",
+      "gain_subtle": "rgba(0, 200, 83, 0.1)",
+      "loss": "#FF3D00",
+      "loss_subtle": "rgba(255, 61, 0, 0.1)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "rules": [
+      "Use pure high-contrast accents ONLY for data (gains/losses). UI structural elements remain monochrome.",
+      "No full-screen gradients. Texture over gloss.",
+      "Avoid completely transparent backgrounds for overlapping components. ALWAYS use solid or heavily blurred backdrops."
+    ]
+  },
+  "layouts": {
+    "strategy": "High Density Grid (Mode B for Dashboards)",
+    "container": "w-full max-w-[1600px] mx-auto px-4 md:px-8",
+    "spacing": "Tight (gap-4 or gap-6) for data correlation and scanability.",
+    "cards": {
+      "style": "Retro-Futurism / Terminal Look",
+      "border": "1px solid border-border/40",
+      "radius": "rounded-sm or sharp edges",
+      "shadow": "none, rely on 1px borders"
+    },
+    "tables": {
+      "style": "Dense, compact. border-b on rows. Use JetBrains Mono for cells."
+    }
+  },
+  "components": {
+    "CryptoStatsCard": {
+      "path": "/app/src/components/ui/stats-card-2.js",
+      "instructions": "Must integrate sparkline charts, framer-motion animations, and bitcoin dominance bars. Make it dense and analytical. Do not add heavy shadows, use 1px borders with subtle inner glows."
+    },
+    "TextRoll": {
+      "path": "/app/src/components/ui/text-roll.js",
+      "instructions": "Use for primary headings on the landing/market overview page to create a dynamic, living terminal feel."
+    },
+    "General": {
+      "strategy": "Use Shadcn components but strip the rounded, soft Vercel look. Make them sharp, tactical, and dense.",
+      "button": "Sharp corners (rounded-none or rounded-sm), high contrast hover states.",
+      "input": "Dark background (#121212), clear focus rings using the primary or neutral accent."
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": "Use GRID BORDERS layout for the main market dashboard to expose the skeleton and create a technical look.",
+    "motion": "Minimalist. Micro-interactions for feedback. Staggered list animations for coin tables (framer-motion).",
+    "charts": "Use Recharts or Shadcn charts. Line charts must have smooth curves, no dots unless hovered, and use a gradient fill below the line.",
+    "empty_states": "Use ASCII art or simple monospace text. 'No data found' -> '[ NO_DATA_FOUND ]'"
+  },
+  "images": {
+    "abstract_background": {
+      "url": "https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxiaXRjb2luJTIwYWJzdHJhY3QlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4NjU0NDkwMnww&ixlib=rb-4.1.0&q=85",
+      "description": "Shiny bitcoin logo on black background. Use strategically as a subtle hero accent or background if needed."
+    },
+    "terminal_reference": {
+      "url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxjcnlwdG8lMjBkYXNoYm9hcmQlMjB1aXxlbnwwfHx8fDE3ODY1NDQ5MDN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Crypto dashboard charts reference."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build a NextCrypto.ai dashboard with a dark, data-dense, trading terminal aesthetic.",
+    "Use framer-motion for the specified components (CryptoStatsCard, TextRoll).",
+    "Data numbers, tickers, and percentages MUST use JetBrains Mono or a similar monospace font for perfect vertical alignment.",
+    "Ensure gains are clearly green (#00C853) and losses are red (#FF3D00).",
+    "Implement debouncing on the global search using a custom hook or lodash.",
+    "Use Recharts for the Historical Price Charts on the coin detail page with interactive tooltips.",
+    "Ensure real-time data updates reflect a last-updated timestamp.",
+    "Include 'data-testid' attributes on all interactive and key informational elements (buttons, table rows, search inputs, tabs, stat values)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use generic centered layouts. Use grid-based left-aligned content.",
+    "Create depth through layered design elements with z-index hierarchy, but keep cards flat with 1px borders.",
+    "You MUST NOT apply universal transitions (e.g. `transition: all`). Target specific properties.",
+    "You MUST NOT center align the app container.",
+    "Never use placeholder URLs. Use provided image URLs or standard icons.",
+    "Use `lucide-react` for standard icons, but prefer `phosphor-icons` if you need a denser, technical look.",
+    "Prioritize pre-existing components from src/components/ui.",
+    "Use `sonner` for toast notifications."
+  ]
+}

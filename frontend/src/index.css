@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 100%;
+        --card: 0 0% 7%;
+        --card-foreground: 0 0% 100%;
+        --popover: 0 0% 7%;
+        --popover-foreground: 0 0% 100%;
+        --primary: 33 93% 54%;
+        --primary-foreground: 0 0% 4%;
+        --secondary: 0 0% 10%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 10%;
+        --muted-foreground: 240 5% 55%;
+        --accent: 0 0% 12%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 14 100% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 240 6% 16%;
+        --input: 240 6% 16%;
+        --ring: 33 93% 54%;
+        --gain: 145 100% 39%;
+        --loss: 14 100% 50%;
+        --radius: 0.25rem;
+        --chart-1: 33 93% 54%;
+        --chart-2: 145 100% 39%;
+        --chart-3: 197 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 14 100% 50%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    ::selection {
+        background: hsl(var(--primary));
+        color: hsl(var(--primary-foreground));
+    }
+}
+
+/* Terminal grid texture */
+.grid-texture {
+    background-image:
+        linear-gradient(hsla(240, 6%, 16%, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, hsla(240, 6%, 16%, 0.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+.display { font-family: 'Unbounded', sans-serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+@layer base {
+    [data-debug-wrapper="true"] { display: contents !important; }
+}
